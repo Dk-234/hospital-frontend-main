@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  hospital-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hms-frontend
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+    networks:
+      - hms-network
+    environment:
+      - NODE_ENV=production
+    labels:
+      - "com.hospital.app=frontend"
+      - "com.hospital.version=1.0.0"
+
+networks:
+  hms-network:
+    driver: bridge
